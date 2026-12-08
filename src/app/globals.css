@@ -1,26 +1,134 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #f6e9df;      /* page background — rose cream */
+  --sand: #efd9ca;       /* alternate section background — rose sandalwood */
+  --shell: #e7cfbe;      /* image placeholders */
+  --ink: #2e1a22;        /* main text — deep plum-brown */
+  --maroon: #4a1028;     /* rich accent sections */
+  --gold: #b08328;
+  --gold-2: #8f6a1e;     /* deeper gold for small text on light */
+  --gold-light: #f2d48a; /* gold on dark maroon */
+  --magenta: #b8145f;
+  --magenta-2: #c2185b;
+  --blush: #f3cbd5;
+  --wine: #6e1539;       /* jewel-tone sections */
+  --line: rgba(143, 106, 30, 0.34);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ivory: var(--ivory);
+  --color-sand: var(--sand);
+  --color-shell: var(--shell);
+  --color-ink: var(--ink);
+  --color-maroon: var(--maroon);
+  --color-gold: var(--gold);
+  --color-gold-2: var(--gold-2);
+  --color-gold-light: var(--gold-light);
+  --color-magenta: var(--magenta);
+  --color-magenta-2: var(--magenta-2);
+  --color-blush: var(--blush);
+  --color-wine: var(--wine);
+  --color-line: var(--line);
+  --font-display: var(--font-cinzel);
+  --font-serif: var(--font-cormorant);
+  --font-script: var(--font-vibes);
+  --font-sans: var(--font-body);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--gold); color: var(--ivory); }
+
+/* Gold foil text like the logo (tuned for light backgrounds) */
+.gold-foil {
+  background: linear-gradient(180deg, #d6aa4c 0%, #a87a22 45%, #7a5613 75%, #b98c35 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.gold-shine {
+  background: linear-gradient(110deg, #8a6219 20%, #e9c779 40%, #b08328 50%, #8a6219 70%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 5s ease-in-out infinite;
+}
+/* Light foil for use on maroon sections */
+.gold-foil-light {
+  background: linear-gradient(110deg, #c89a3e 20%, #fff1c4 40%, #f2d48a 50%, #c89a3e 70%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: shine 5s ease-in-out infinite;
+}
+@keyframes shine { 0%,100% { background-position: 100% 0 } 50% { background-position: 0 0 } }
+
+/* Royal wine: deep jewel-tone sections (rich, never black) */
+.bg-royal {
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(194, 24, 91, .45) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(176, 131, 40, .22) 0%, transparent 50%),
+    linear-gradient(160deg, #7a1840 0%, #5a1432 45%, #3d0c22 100%);
+}
+/* Rose silk: soft pink-to-cream wash */
+.bg-rose-silk { background: linear-gradient(180deg, #f1c9d3 0%, #f4dad9 40%, var(--ivory) 100%); }
+
+.bg-gold { background: linear-gradient(135deg, #d4a94e, #b08328 50%, #8a6219); }
+
+/* Hairline rules */
+.hairline-b { border-bottom: 1px solid var(--line); }
+.hairline-t { border-top: 1px solid var(--line); }
+
+/* Toran / scalloped temple border */
+.toran {
+  height: 14px;
+  background:
+    radial-gradient(circle at 10px 0, transparent 9px, var(--gold) 9.5px, var(--gold) 10.5px, transparent 11px) 0 0 / 20px 14px repeat-x;
+  opacity: .55;
+}
+/* Subtle jaali (lattice) pattern */
+.jaali {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(176,131,40,.10) 1.2px, transparent 1.6px),
+    linear-gradient(45deg, transparent 48%, rgba(176,131,40,.05) 49%, rgba(176,131,40,.05) 51%, transparent 52%),
+    linear-gradient(-45deg, transparent 48%, rgba(176,131,40,.05) 49%, rgba(176,131,40,.05) 51%, transparent 52%);
+  background-size: 28px 28px;
+}
+
+/* Film grain */
+.grain::after {
+  content: ""; position: fixed; inset: -50%; pointer-events: none; z-index: 60; opacity: .035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1s steps(4) infinite;
+}
+@keyframes grain { 0%{transform:translate(0,0)} 25%{transform:translate(-3%,2%)} 50%{transform:translate(2%,-3%)} 75%{transform:translate(-2%,-1%)} 100%{transform:translate(0,0)} }
+
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.animate-marquee { animation: marquee 34s linear infinite; }
+.animate-marquee-rev { animation: marquee 40s linear infinite reverse; }
+@keyframes spin-slow { to { transform: rotate(360deg) } }
+.animate-spin-slow { animation: spin-slow 60s linear infinite; }
+.animate-spin-rev { animation: spin-slow 90s linear infinite reverse; }
+
+.text-outline-gold { -webkit-text-stroke: 1px var(--gold); color: transparent; }
+
+/* Steam puffs */
+@keyframes steam {
+  0% { transform: translateY(0) scale(.6); opacity: 0 }
+  20% { opacity: .55 }
+  100% { transform: translateY(-260px) scale(2.2); opacity: 0 }
+}
+.steam-puff { animation: steam 4s ease-out infinite; filter: blur(18px); }
+
+/* Scroll cue */
+@keyframes cue { 0% { transform: scaleY(0); transform-origin: top } 45% { transform: scaleY(1); transform-origin: top } 55% { transform: scaleY(1); transform-origin: bottom } 100% { transform: scaleY(0); transform-origin: bottom } }
+.animate-cue { animation: cue 2.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
 }
